@@ -5,8 +5,8 @@ from __future__ import annotations
 from importlib import metadata
 
 project = "chicago-scraper"
-author = "William Rosenberg"
-copyright = "2026, William Rosenberg"
+author = "William Rosenbloom"
+copyright = "2026, William Rosenbloom"
 release = metadata.version("chicago-scraper")
 version = ".".join(release.split(".")[:2])
 
