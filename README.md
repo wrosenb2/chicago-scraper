@@ -1,4 +1,4 @@
-# chicago_scraper
+# chicago-scraper
 
 Interactive, human-supervised web scraping library built on [Playwright](https://playwright.dev/python/) (sync API) and [Rich](https://rich.readthedocs.io/).
 
@@ -14,7 +14,7 @@ uv sync
 
 ```python
 from playwright.sync_api import Page, sync_playwright
-from chicago_scraper import (
+from chicago import (
     CallbackPageScraper,
     ChicagoTriple,
     RequireHumanIntervention,

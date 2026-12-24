@@ -4,8 +4,8 @@ import io
 
 from rich.console import Console
 
-from chicago_scraper.tui import Dashboard
-from chicago_scraper.types import SequenceStatus
+from chicago.tui import Dashboard
+from chicago.types import SequenceStatus
 from tests.conftest import FakeClock, make_test_console
 
 

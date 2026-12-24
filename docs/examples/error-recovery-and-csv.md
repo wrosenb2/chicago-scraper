@@ -6,9 +6,9 @@ This example combines:
 
 1. A **stateful `PageScraper`** that appends each record to a JSONL file and flushes immediately.
 2. **Explicit exception signaling** for all three non-fatal conditions:
-   - **Rate limit / HTTP 429 banner** → {exc}`~chicago_scraper.RecoverableTargetError` (triggers backoff + reload).
-   - **404 / removed item** → {exc}`~chicago_scraper.SkipTarget` (skips immediately without burning retries).
-   - **CAPTCHA / MFA wall** → {exc}`~chicago_scraper.RequireHumanIntervention` (pauses and rings the bell).
+   - **Rate limit / HTTP 429 banner** → {exc}`~chicago.RecoverableTargetError` (triggers backoff + reload).
+   - **404 / removed item** → {exc}`~chicago.SkipTarget` (skips immediately without burning retries).
+   - **CAPTCHA / MFA wall** → {exc}`~chicago.RequireHumanIntervention` (pauses and rings the bell).
 
 ## Full Example
 
@@ -21,7 +21,7 @@ from typing import TextIO
 
 from playwright.sync_api import Page, sync_playwright
 
-from chicago_scraper import (
+from chicago import (
     ChicagoTriple,
     RecoverableTargetError,
     RequireHumanIntervention,

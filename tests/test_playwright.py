@@ -4,7 +4,7 @@ import pytest
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
-from chicago_scraper import (
+from chicago import (
     CallbackPageScraper,
     ChicagoTriple,
     UrlListTargetSequence,

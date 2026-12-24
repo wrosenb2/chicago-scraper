@@ -1,12 +1,12 @@
 # Core Concepts
 
-`chicago-scraper` models every scraping job as a clean separation between **where to go** ({class}`~chicago_scraper.TargetSequence`), **what to extract** ({class}`~chicago_scraper.PageScraper`), and **how to retry** (`backoff`), bundled together in a {class}`~chicago_scraper.ChicagoTriple`.
+`chicago-scraper` models every scraping job as a clean separation between **where to go** ({class}`~chicago.TargetSequence`), **what to extract** ({class}`~chicago.PageScraper`), and **how to retry** (`backoff`), bundled together in a {class}`~chicago.ChicagoTriple`.
 
 ## The Three Building Blocks
 
 ### `TargetSequence`
 
-A {class}`~chicago_scraper.TargetSequence` is a runtime-checkable `Protocol` that acts like a browser-aware cursor over a series of pages. It defines six methods:
+A {class}`~chicago.TargetSequence` is a runtime-checkable `Protocol` that acts like a browser-aware cursor over a series of pages. It defines six methods:
 
 | Method | Responsibility |
 | --- | --- |
@@ -17,11 +17,11 @@ A {class}`~chicago_scraper.TargetSequence` is a runtime-checkable `Protocol` tha
 | `estimate_remaining(page, current_index=-1)` | Return the estimated count of targets left, or `None` if unknown. |
 | `delay_seconds()` | Return seconds to sleep before the next target (defaults to `2.0`). |
 
-For static lists of URLs, use the built-in {class}`~chicago_scraper.UrlListTargetSequence` helper instead of implementing the protocol from scratch.
+For static lists of URLs, use the built-in {class}`~chicago.UrlListTargetSequence` helper instead of implementing the protocol from scratch.
 
 ### `PageScraper`
 
-A {class}`~chicago_scraper.PageScraper` is a single-method `Protocol`:
+A {class}`~chicago.PageScraper` is a single-method `Protocol`:
 
 ```python
 class PageScraper(Protocol):
@@ -30,11 +30,11 @@ class PageScraper(Protocol):
 
 `scrape()` receives a Playwright `Page` that has already passed `targets.check(page)`. It is responsible for reading data from the DOM and persisting or collecting it (for example, appending to a list, writing a CSV/JSONL row, or inserting into SQLite).
 
-For simple functions or lambdas, wrap them with {class}`~chicago_scraper.CallbackPageScraper`.
+For simple functions or lambdas, wrap them with {class}`~chicago.CallbackPageScraper`.
 
 ### `ChicagoTriple`
 
-A {class}`~chicago_scraper.ChicagoTriple` pairs a `TargetSequence` and a `PageScraper` with a retry `backoff` schedule:
+A {class}`~chicago.ChicagoTriple` pairs a `TargetSequence` and a `PageScraper` with a retry `backoff` schedule:
 
 ```python
 triple = ChicagoTriple(
@@ -52,7 +52,7 @@ When you call `chicago_scrape(page, triple_1, triple_2, ..., delay=5.0)`, the en
 
 1. **Initialize progress**: Calls `targets.estimate_remaining(page, -1)` to set the initial progress bar total (or `completed/?` if `None`).
 2. **Advance**: Calls `targets.advance(page, current_index)` (starting with `current_index = -1`).
-   - If `StopIteration` is raised, the sequence finishes with {attr}`~chicago_scraper.SequenceStatus.COMPLETED` and the progress bar snaps to 100%.
+   - If `StopIteration` is raised, the sequence finishes with {attr}`~chicago.SequenceStatus.COMPLETED` and the progress bar snaps to 100%.
    - Otherwise, `current_index` increments (`0`, `1`, `2`, ...).
 3. **Check**: Calls `targets.check(page)` to verify the page is ready and free of challenges or error banners.
 4. **Scrape**: Calls `scraper.scrape(page)` to extract and record the item.
@@ -78,7 +78,7 @@ Understanding `current_index` makes writing custom `TargetSequence` classes stra
 
 ## Inspecting Results
 
-{func}`~chicago_scraper.chicago_scrape` returns a {class}`~chicago_scraper.ScrapeSummary` containing aggregate counts and a per-sequence list of {class}`~chicago_scraper.SequenceResult` objects:
+{func}`~chicago.chicago_scrape` returns a {class}`~chicago.ScrapeSummary` containing aggregate counts and a per-sequence list of {class}`~chicago.SequenceResult` objects:
 
 ```python
 summary = chicago_scrape(page, triple_a, triple_b)

@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from chicago_scraper import (
+from chicago import (
     CallbackPageScraper,
     ChicagoTriple,
     RecoverableTargetError,
@@ -17,8 +17,8 @@ from chicago_scraper import (
     UrlListTargetSequence,
     chicago_scrape,
 )
-from chicago_scraper.engine import _ScrapeRunner
-from chicago_scraper.input import KeyAction
+from chicago.engine import _ScrapeRunner
+from chicago.input import KeyAction
 from tests.conftest import FakeClock, FakeInputController, FakePage, make_test_console
 
 

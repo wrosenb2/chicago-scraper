@@ -1,10 +1,10 @@
-"""Basic example demonstrating interactive scraping with chicago_scraper."""
+"""Basic example demonstrating interactive scraping with chicago-scraper."""
 
 from __future__ import annotations
 
 from playwright.sync_api import Page, sync_playwright
 
-from chicago_scraper import (
+from chicago import (
     CallbackPageScraper,
     ChicagoTriple,
     RequireHumanIntervention,

@@ -7,7 +7,7 @@ from typing import Any
 
 from rich.console import Console
 
-from chicago_scraper.input import KeyAction
+from chicago.input import KeyAction
 
 
 class FakePage:

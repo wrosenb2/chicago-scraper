@@ -1,15 +1,15 @@
 """Interactive human-supervised web scraping library built on Playwright and Rich."""
 
-from chicago_scraper.engine import chicago_scrape
-from chicago_scraper.exceptions import (
+from chicago.engine import chicago_scrape
+from chicago.exceptions import (
     ChicagoScraperException,
     RecoverableTargetError,
     RequireHumanIntervention,
     SkipTarget,
     UnrecoverableTargetError,
 )
-from chicago_scraper.helpers import CallbackPageScraper, UrlListTargetSequence
-from chicago_scraper.types import (
+from chicago.helpers import CallbackPageScraper, UrlListTargetSequence
+from chicago.types import (
     ChicagoTriple,
     PageScraper,
     ScrapeSummary,

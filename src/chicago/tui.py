@@ -20,7 +20,7 @@ from rich.progress import (
 from rich.table import Table
 from rich.text import Text
 
-from chicago_scraper.types import SequenceStatus
+from chicago.types import SequenceStatus
 
 
 class EngineState(StrEnum):
@@ -313,7 +313,7 @@ class Dashboard:
         grid.add_row(badge, items_text, failures_text, elapsed_text)
         return Panel(
             grid,
-            title="[bold]chicago_scraper[/]",
+            title="[bold]chicago-scraper[/]",
             border_style=border_style,
             padding=(0, 1),
         )

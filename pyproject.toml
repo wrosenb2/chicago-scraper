@@ -2,6 +2,9 @@
 requires = ["uv_build>=0.11.18,<0.12.0"]
 build-backend = "uv_build"
 
+[tool.uv.build-backend]
+module-name = "chicago"
+
 [project]
 name = "chicago-scraper"
 version = "0.1.1"

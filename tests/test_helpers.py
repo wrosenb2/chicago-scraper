@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
-from chicago_scraper import (
+from chicago import (
     CallbackPageScraper,
     PageScraper,
     RecoverableTargetError,

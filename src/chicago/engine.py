@@ -9,15 +9,15 @@ from rich.console import Console
 from rich.live import Live
 from rich.progress import TaskID
 
-from chicago_scraper.exceptions import (
+from chicago.exceptions import (
     RecoverableTargetError,
     RequireHumanIntervention,
     SkipTarget,
     UnrecoverableTargetError,
 )
-from chicago_scraper.input import InputController, KeyAction, TerminalInputController
-from chicago_scraper.tui import Dashboard, EngineState
-from chicago_scraper.types import (
+from chicago.input import InputController, KeyAction, TerminalInputController
+from chicago.tui import Dashboard, EngineState
+from chicago.types import (
     DEFAULT_SEQUENCE_DELAY,
     DEFAULT_TARGET_DELAY,
     ChicagoTriple,
@@ -686,7 +686,7 @@ def chicago_scrape(
 
     Args:
         page: A Playwright synchronous ``Page`` owned and configured by the caller.
-        *args: One or more :class:`~chicago_scraper.ChicagoTriple` instances to
+        *args: One or more :class:`~chicago.ChicagoTriple` instances to
             execute sequentially.
         delay: Delay in seconds to wait between consecutive target sequences
             (default ``5.0``).
@@ -695,15 +695,15 @@ def chicago_scrape(
             (default ``True``).
 
     Returns:
-        A :class:`~chicago_scraper.ScrapeSummary` detailing items recorded,
+        A :class:`~chicago.ScrapeSummary` detailing items recorded,
         failures, elapsed time, and per-sequence status.
 
     Raises:
         TypeError: If any positional item in ``args`` is not a
-            :class:`~chicago_scraper.ChicagoTriple`.
+            :class:`~chicago.ChicagoTriple`.
         ValueError: If ``delay`` or any backoff duration is negative.
         UnrecoverableTargetError: If a sequence raises
-            :exc:`~chicago_scraper.UnrecoverableTargetError` or any unexpected
+            :exc:`~chicago.UnrecoverableTargetError` or any unexpected
             exception, halting the entire scraping session.
     """
     if delay < 0:

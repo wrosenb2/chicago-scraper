@@ -2,7 +2,7 @@ from __future__ import annotations
 
 
 class ChicagoScraperException(Exception):
-    """Base exception for control flow and error signaling in ``chicago_scraper``."""
+    """Base exception for control flow and error signaling in ``chicago``."""
 
 
 class RequireHumanIntervention(ChicagoScraperException):
@@ -44,16 +44,16 @@ class RecoverableTargetError(ChicagoScraperException):
 class SkipTarget(ChicagoScraperException):
     """Indicate a target should be skipped immediately without retrying.
 
-    The target is recorded in :attr:`~chicago_scraper.SequenceResult.skipped`
-    and increments :attr:`~chicago_scraper.SequenceResult.failures`.
+    The target is recorded in :attr:`~chicago.SequenceResult.skipped`
+    and increments :attr:`~chicago.SequenceResult.failures`.
     """
 
 
 class UnrecoverableTargetError(ChicagoScraperException):
     """Indicate a fatal error that aborts the entire scraping session.
 
-    The current sequence is marked :attr:`~chicago_scraper.SequenceStatus.ABORTED`,
+    The current sequence is marked :attr:`~chicago.SequenceStatus.ABORTED`,
     the TUI transitions to ``ABORTED``, and the exception propagates out of
-    :func:`~chicago_scraper.chicago_scrape`. Any unexpected non-library
+    :func:`~chicago.chicago_scrape`. Any unexpected non-library
     exception raised by user callbacks is wrapped in this exception.
     """

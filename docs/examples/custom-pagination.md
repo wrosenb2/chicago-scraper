@@ -2,7 +2,7 @@
 
 Not every site exposes a static list of URLs up front. Many search interfaces and dashboards require clicking a **"Next"** button, advancing through cursor-based pagination, or interacting with client-side filters.
 
-Implementing the {class}`~chicago_scraper.TargetSequence` protocol lets you drive arbitrary Playwright navigation while keeping all of `chicago-scraper`'s TUI, retry, and human-intervention machinery.
+Implementing the {class}`~chicago.TargetSequence` protocol lets you drive arbitrary Playwright navigation while keeping all of `chicago-scraper`'s TUI, retry, and human-intervention machinery.
 
 ## Paginated Results Sequence
 
@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from playwright.sync_api import Page, TimeoutError as PlaywrightTimeoutError, sync_playwright
 
-from chicago_scraper import (
+from chicago import (
     CallbackPageScraper,
     ChicagoTriple,
     RecoverableTargetError,

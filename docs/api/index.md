@@ -1,77 +1,77 @@
 # API Reference
 
-All primary public symbols are re-exported directly from the top-level `chicago_scraper` package.
+All primary public symbols are re-exported directly from the top-level `chicago` package (installed via `chicago-scraper`).
 
 ## Engine Entry Point
 
 ```{eval-rst}
-.. autofunction:: chicago_scraper.chicago_scrape
+.. autofunction:: chicago.chicago_scrape
 ```
 
 ## Core Protocols & Configuration
 
 ```{eval-rst}
-.. autoclass:: chicago_scraper.ChicagoTriple
+.. autoclass:: chicago.ChicagoTriple
 
-.. autoclass:: chicago_scraper.TargetSequence
+.. autoclass:: chicago.TargetSequence
    :members:
 
-.. autoclass:: chicago_scraper.PageScraper
+.. autoclass:: chicago.PageScraper
    :members:
 ```
 
 ## Built-in Helpers
 
 ```{eval-rst}
-.. autoclass:: chicago_scraper.UrlListTargetSequence
+.. autoclass:: chicago.UrlListTargetSequence
    :members:
 
-.. autoclass:: chicago_scraper.CallbackPageScraper
+.. autoclass:: chicago.CallbackPageScraper
    :members:
 
-.. autodata:: chicago_scraper.helpers.WaitUntilState
+.. autodata:: chicago.helpers.WaitUntilState
 ```
 
 ## Result & Status Types
 
 ```{eval-rst}
-.. autoclass:: chicago_scraper.ScrapeSummary
+.. autoclass:: chicago.ScrapeSummary
    :members:
 
-.. autoclass:: chicago_scraper.SequenceResult
+.. autoclass:: chicago.SequenceResult
    :members:
 
-.. autoclass:: chicago_scraper.SequenceStatus
+.. autoclass:: chicago.SequenceStatus
    :members:
    :undoc-members:
 
-.. autoclass:: chicago_scraper.SkippedTarget
+.. autoclass:: chicago.SkippedTarget
    :members:
 ```
 
 ## Exceptions
 
 ```{eval-rst}
-.. autoexception:: chicago_scraper.ChicagoScraperException
+.. autoexception:: chicago.ChicagoScraperException
    :members:
 
-.. autoexception:: chicago_scraper.RequireHumanIntervention
+.. autoexception:: chicago.RequireHumanIntervention
    :members:
 
-.. autoexception:: chicago_scraper.RecoverableTargetError
+.. autoexception:: chicago.RecoverableTargetError
    :members:
 
-.. autoexception:: chicago_scraper.SkipTarget
+.. autoexception:: chicago.SkipTarget
    :members:
 
-.. autoexception:: chicago_scraper.UnrecoverableTargetError
+.. autoexception:: chicago.UnrecoverableTargetError
    :members:
 ```
 
 ## Defaults & Constants
 
 ```{eval-rst}
-.. autodata:: chicago_scraper.types.DEFAULT_TARGET_DELAY
+.. autodata:: chicago.types.DEFAULT_TARGET_DELAY
 
-.. autodata:: chicago_scraper.types.DEFAULT_SEQUENCE_DELAY
+.. autodata:: chicago.types.DEFAULT_SEQUENCE_DELAY
 ```

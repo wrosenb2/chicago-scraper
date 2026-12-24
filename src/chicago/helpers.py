@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
-from chicago_scraper.exceptions import RecoverableTargetError
-from chicago_scraper.types import DEFAULT_TARGET_DELAY
+from chicago.exceptions import RecoverableTargetError
+from chicago.types import DEFAULT_TARGET_DELAY
 
 if TYPE_CHECKING:
     from playwright.sync_api import Page
@@ -17,25 +17,25 @@ WaitUntilState = Literal["commit", "domcontentloaded", "load", "networkidle"]
 
 
 class UrlListTargetSequence:
-    """Simple :class:`~chicago_scraper.TargetSequence` backed by a static list of URLs.
+    """Simple :class:`~chicago.TargetSequence` backed by a static list of URLs.
 
     Navigates sequentially through ``urls`` using ``page.goto()`` and retries
     with ``page.reload()``. By default, Playwright navigation timeouts are
-    converted to :exc:`~chicago_scraper.RecoverableTargetError` so the engine
+    converted to :exc:`~chicago.RecoverableTargetError` so the engine
     retries them according to the triple's backoff schedule.
 
     Args:
         urls: Ordered sequence of URLs to visit. Copied internally on init.
         description: Display label shown in the Rich TUI progress bar.
         delay: Seconds to wait between consecutive URLs (default
-            :data:`~chicago_scraper.types.DEFAULT_TARGET_DELAY`).
+            :data:`~chicago.types.DEFAULT_TARGET_DELAY`).
         check_fn: Optional callback ``(page: Page) -> None`` invoked by
             :meth:`check` after each navigation or reload.
         wait_until: Optional Playwright ``wait_until`` lifecycle event passed
             to ``page.goto()`` and ``page.reload()``.
         timeout: Optional Playwright navigation timeout in milliseconds.
         retry_on_timeout: If ``True`` (default), convert Playwright
-            ``TimeoutError`` into :exc:`~chicago_scraper.RecoverableTargetError`
+            ``TimeoutError`` into :exc:`~chicago.RecoverableTargetError`
             so retries run automatically. If ``False``, timeout errors propagate
             and abort the session.
 

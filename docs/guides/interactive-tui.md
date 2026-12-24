@@ -7,7 +7,7 @@
 The TUI refreshes continuously and consists of five stacked panels:
 
 1. **Header Bar**: Shows the current engine state badge (`RUNNING`, `RETRYING`, `PAUSED`, `ACTION REQUIRED`, `QUITTING`, `DONE`, or `ABORTED`), total items recorded, total failures, and elapsed wall-clock time.
-2. **Target Sequences**: One progress bar per {class}`~chicago_scraper.ChicagoTriple` with a status glyph (`•` queued, `▶` running, `✓` completed, `■` stopped, `✗` aborted), completion count (`completed/total` or `completed/?` when `estimate_remaining()` returns `None`), per-sequence failure count, and elapsed time.
+2. **Target Sequences**: One progress bar per {class}`~chicago.ChicagoTriple` with a status glyph (`•` queued, `▶` running, `✓` completed, `■` stopped, `✗` aborted), completion count (`completed/total` or `completed/?` when `estimate_remaining()` returns `None`), per-sequence failure count, and elapsed time.
 3. **Status / Intervention Panel**: Shows the current step (advancing, checking, scraping, waiting, retrying countdown). During `ACTION REQUIRED`, this expands into a highlighted yellow panel displaying `RequireHumanIntervention.message` and `detail`.
 4. **Recent Events Log**: Appears once notable events occur (retries, interventions, skipped targets, completed sequences, aborts), retaining the 5 most recent timestamped entries.
 5. **Controls Footer**: Dynamically lists the keys valid in the current state.

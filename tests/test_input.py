@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-from chicago_scraper.input import KeyAction, TerminalInputController
+from chicago.input import KeyAction, TerminalInputController
 
 
 def test_emit_char_maps_case_insensitive_keys_and_ignores_others() -> None:

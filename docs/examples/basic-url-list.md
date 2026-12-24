@@ -1,6 +1,6 @@
 # Basic URL List & CAPTCHA Check
 
-When you already have a known list of URLs to visit, {class}`~chicago_scraper.UrlListTargetSequence` and {class}`~chicago_scraper.CallbackPageScraper` give you a complete supervised scraper in a few dozen lines.
+When you already have a known list of URLs to visit, {class}`~chicago.UrlListTargetSequence` and {class}`~chicago.CallbackPageScraper` give you a complete supervised scraper in a few dozen lines.
 
 ## Complete Script
 
@@ -13,7 +13,7 @@ This is the runnable script included at `examples/basic_usage.py` in the reposit
 
 ## Tuning Navigation & Timeouts
 
-{class}`~chicago_scraper.UrlListTargetSequence` forwards optional `wait_until` and `timeout` arguments straight to Playwright's `page.goto()` and `page.reload()`:
+{class}`~chicago.UrlListTargetSequence` forwards optional `wait_until` and `timeout` arguments straight to Playwright's `page.goto()` and `page.reload()`:
 
 ```python
 targets = UrlListTargetSequence(
@@ -29,4 +29,4 @@ targets = UrlListTargetSequence(
 
 - Setting `wait_until="domcontentloaded"` avoids hanging on slow third-party analytics scripts.
 - Leaving `retry_on_timeout=True` (the default) ensures transient slow loads trigger the triple's `backoff` schedule instead of aborting the entire run.
-- Setting `retry_on_timeout=False` causes a timeout to raise immediately and abort the session (wrapped in {exc}`~chicago_scraper.UnrecoverableTargetError`).
+- Setting `retry_on_timeout=False` causes a timeout to raise immediately and abort the session (wrapped in {exc}`~chicago.UnrecoverableTargetError`).

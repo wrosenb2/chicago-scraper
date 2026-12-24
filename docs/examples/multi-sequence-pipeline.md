@@ -1,6 +1,6 @@
 # Multi-Sequence Pipelines & Resuming
 
-{func}`~chicago_scraper.chicago_scrape` accepts any number of {class}`~chicago_scraper.ChicagoTriple` arguments and executes them in order—rendering a dedicated progress bar for each sequence and sleeping `delay` seconds between sequences.
+{func}`~chicago.chicago_scrape` accepts any number of {class}`~chicago.ChicagoTriple` arguments and executes them in order—rendering a dedicated progress bar for each sequence and sleeping `delay` seconds between sequences.
 
 This is useful when you want to:
 
@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from playwright.sync_api import Page, sync_playwright
 
-from chicago_scraper import (
+from chicago import (
     CallbackPageScraper,
     ChicagoTriple,
     SequenceStatus,
