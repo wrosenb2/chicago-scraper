@@ -13,11 +13,21 @@ dependencies = [
     "rich>=13.0.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/wrosenb2/chicago-scraper"
+Documentation = "https://wrosenb2.github.io/chicago-scraper/"
+Repository = "https://github.com/wrosenb2/chicago-scraper"
+
 [dependency-groups]
 dev = [
     "mypy>=1.14.0",
     "pytest>=8.0.0",
     "ruff>=0.8.0",
+]
+docs = [
+    "myst-parser>=4.0.0",
+    "sphinx>=8.0.0",
+    "sphinx-lumina-theme[pagefind]>=0.1.0",
 ]
 
 [tool.pytest.ini_options]

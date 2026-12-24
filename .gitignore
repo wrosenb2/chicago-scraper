@@ -16,6 +16,9 @@ dist/
 *.egg
 .eggs/
 
+# Documentation
+docs/_build/
+
 # Testing, coverage, linters & type checkers
 .pytest_cache/
 .coverage

@@ -2,6 +2,8 @@
 
 Interactive, human-supervised web scraping library built on [Playwright](https://playwright.dev/python/) (sync API) and [Rich](https://rich.readthedocs.io/).
 
+**Documentation:** [https://wrosenb2.github.io/chicago-scraper/](https://wrosenb2.github.io/chicago-scraper/)
+
 ## Installation
 
 ```bash
@@ -69,4 +71,11 @@ uv run ruff check .
 uv run ruff format .
 uv run mypy
 uv run pytest
+```
+
+### Building Documentation Locally
+
+```bash
+uv sync --group docs
+uv run --group docs sphinx-build -b html -W docs docs/_build/html
 ```

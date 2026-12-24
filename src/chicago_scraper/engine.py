@@ -679,23 +679,32 @@ def chicago_scrape(
     console: Console | None = None,
     bell: bool = True,
 ) -> ScrapeSummary:
-    """Run interactive, human-supervised scraping across one or more ChicagoTriples.
+    """Run interactive, human-supervised scraping across one or more triples.
+
+    The caller retains full ownership of ``page`` (as well as its browser and
+    context) before and after this function returns.
 
     Args:
         page: A Playwright synchronous ``Page`` owned and configured by the caller.
-        *args: One or more :class:`ChicagoTriple` instances to execute sequentially.
-        delay: Delay in seconds to wait between consecutive target sequences (default 5.0).
-        console: Optional Rich :class:`Console` instance to render the TUI to.
-        bell: Whether to emit a terminal BEL alert on human intervention (default True).
+        *args: One or more :class:`~chicago_scraper.ChicagoTriple` instances to
+            execute sequentially.
+        delay: Delay in seconds to wait between consecutive target sequences
+            (default ``5.0``).
+        console: Optional Rich ``Console`` instance to render the TUI to.
+        bell: Whether to emit a terminal BEL alert on human intervention
+            (default ``True``).
 
     Returns:
-        A :class:`ScrapeSummary` detailing items recorded, failures, and per-sequence status.
+        A :class:`~chicago_scraper.ScrapeSummary` detailing items recorded,
+        failures, elapsed time, and per-sequence status.
 
     Raises:
-        TypeError: If any item in ``args`` is not a :class:`ChicagoTriple`.
+        TypeError: If any positional item in ``args`` is not a
+            :class:`~chicago_scraper.ChicagoTriple`.
         ValueError: If ``delay`` or any backoff duration is negative.
-        UnrecoverableTargetError: If a sequence raises ``UnrecoverableTargetError`` or any
-            unexpected exception, halting the entire scraping session.
+        UnrecoverableTargetError: If a sequence raises
+            :exc:`~chicago_scraper.UnrecoverableTargetError` or any unexpected
+            exception, halting the entire scraping session.
     """
     if delay < 0:
         raise ValueError(f"Inter-sequence delay must be non-negative; got {delay!r}.")
